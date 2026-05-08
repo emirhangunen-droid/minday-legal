@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minday giriş yönlendirmesi</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page document">
+      <article class="doc-card">
+        <p class="eyebrow">Minday</p>
+        <h1>Giriş tamamlanıyor</h1>
+        <p>Uygulamaya geri yönlendiriliyorsunuz. Otomatik dönmezse aşağıdaki butona dokunun.</p>
+        <a id="continue" class="button" href="./index.html">Minday'e dön</a>
+      </article>
+    </main>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const appRedirect = params.get("app_redirect");
+      const target = new URL(appRedirect || "minday://auth/callback");
+
+      for (const [key, value] of params.entries()) {
+        if (key !== "app_redirect" && key !== "supabase_url") target.searchParams.set(key, value);
+      }
+
+      if (window.location.hash) {
+        const hashParams = new URLSearchParams(window.location.hash.slice(1));
+        for (const [key, value] of hashParams.entries()) target.searchParams.set(key, value);
+      }
+
+      const href = target.toString();
+      document.getElementById("continue").setAttribute("href", href);
+      window.location.replace(href);
+    </script>
+  </body>
+</html>
